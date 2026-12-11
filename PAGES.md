@@ -100,7 +100,7 @@ The shared `Footer` (see `DESIGN_SYSTEM.md` › Footer): giant e-mail link with 
 ## Page 2 — Galerie (`/galerie`)
 
 ### 2.1 Hero
-- The shared inner-page hero (`PageHero`): tall photo of the white cyclorama with flashes and softboxes, H1 "GALERIE" bottom-left, serif italic intro "Une sélection de projets nés sur notre plateau.". No caption box.
+- The shared inner-page hero (`PageHero`): tall photo of the white cyclorama with flashes and softboxes, H1 "Galerie" bottom-left, serif italic intro "Une sélection de projets nés sur notre plateau.". No caption box.
 
 ### 2.2 Filter bar
 - Full width, top and bottom 1px `#3c3c3c` rules; container `padding: 16px 40px`; chips with `gap: 10px`.

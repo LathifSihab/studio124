@@ -1,7 +1,7 @@
 import { galleryPage } from "@/content/gallery";
 import { PageHero } from "@/components/page/PageHero";
 
-/** Full-screen "GALERIE" hero: the shared page hero with the gallery's photo and caption. */
+/** Full-screen "Galerie" hero: the shared page hero with the gallery's photo and caption. */
 export function GalleryHero() {
   return (
     <PageHero

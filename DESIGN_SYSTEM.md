@@ -46,8 +46,9 @@ Load all three with `next/font/google` (see `IMPLEMENTATION.md`).
 
 | Element | Font | Size | Weight | Line height | Tracking | Case |
 | --- | --- | --- | --- | --- | --- | --- |
-| Hero H1 | Montserrat | `clamp(52px, 7vw, 104px)` | 900 | 0.95 | -0.02em | UPPER |
-| Gallery H1 "GALERIE" | Montserrat | `clamp(64px, 11vw, 168px)` | 900 | 0.9 | -0.03em | UPPER |
+| Home hero H1 | Montserrat; the serif accent on its own line at 1.12em | `clamp(34px, min(5.6vw, 9.5svh), 88px)` | 700 | 1.02 | -0.025em | Sentence |
+| Inner-page hero H1 with a photo (Services, Tarifs, Contact, Atelier cinéma, Appartement, Galerie) | Montserrat | `clamp(36px, min(8vw, 13svh), 104px)` | 700 | 1.02 | -0.025em | Sentence |
+| Inner-page hero H1 without a photo (Réserver, Conditions) | Montserrat | `clamp(36px, 7vw, 96px)` | 700 | 1.02 | -0.025em | Sentence |
 | H2 standard (every dark section, including "Nos expertises" and "Infos pratiques") | Montserrat | 40px, 52–56px from `sm` | 900 | 1.02 | -0.01em | Sentence |
 | H2 editorial ("Lumière. Mouvement. Forme.") | Instrument Serif | 84px on home, `clamp(48px, 6vw, 92px)` on gallery | 400 | 0.95 | 0 | Sentence |
 | H3 card | Montserrat | 20–26px | 800 | 1.2 | 0 | Sentence |
@@ -120,7 +121,7 @@ Label above the field (13px `#bdbdbd`, gap 8px). Input: `height 48px; radius 12p
 
 ### Heroes (`HeroBackdrop`, `PageHero`)
 - **Home hero:** full-screen photo (`min-height: 100svh`) behind a dark gradient; eyebrow, H1, then the lead on the left and the two buttons on the right (stacked on mobile); a scroll cue and the street address along the bottom. No inline photo, no portrait chip, no divider.
-- **Inner-page hero (with a photo):** full-screen (`min-height: 100svh`), like the home hero; huge uppercase title bottom-left with the serif intro, then the scroll cue. No divider. Used by Services, Tarifs, Contact, Atelier cinéma, Appartement and Galerie.
+- **Inner-page hero (with a photo):** full-screen (`min-height: 100svh`), like the home hero; bold sentence-case title bottom-left with the serif intro, then the scroll cue. No divider. Used by Services, Tarifs, Contact, Atelier cinéma, Appartement and Galerie.
 - **Inner-page hero (no photo):** title block only, for the booking pages.
 
 ### Footer (`Footer`)

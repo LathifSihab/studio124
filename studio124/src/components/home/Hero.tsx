@@ -8,7 +8,6 @@ import { HeroBackdrop, ScrollCue } from "@/components/page/HeroBackdrop";
 /** Full-screen home hero: the studio photo fills the viewport, the headline and actions sit bottom-left. */
 export function Hero() {
   const { hero } = home;
-  const [line1, line2, line3] = hero.lines;
 
   return (
     <section
@@ -25,13 +24,10 @@ export function Hero() {
 
         <h1
           id="hero-title"
-          className="font-display text-[clamp(44px,min(7.4vw,13svh),124px)] leading-[0.92] font-black tracking-[-0.03em] text-balance uppercase"
+          className="font-display text-[clamp(34px,min(5.6vw,9.5svh),88px)] leading-[1.02] font-bold tracking-tight text-balance"
         >
-          <span className="block animate-rise [animation-delay:80ms]">
-            {line1} {line2}
-          </span>
-          <span className="flex animate-rise flex-wrap items-center gap-x-[0.22em] gap-y-1 [animation-delay:160ms]">
-            {line3}
+          <span className="block animate-rise [animation-delay:80ms]">{hero.title}</span>
+          <span className="block animate-rise text-[1.12em] leading-[0.95] [animation-delay:160ms]">
             <Accent gold>{hero.accent}</Accent>
           </span>
         </h1>

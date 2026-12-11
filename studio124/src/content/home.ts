@@ -12,7 +12,7 @@ export const home = {
   },
   hero: {
     eyebrow: "Studio photo & vidéo · Schaerbeek, Bruxelles",
-    lines: ["Louez un", "Studio", "Photo"],
+    title: "Louez un studio photo",
     accent: "à Bruxelles.",
     lead: "Un plateau équipé pour vos shootings, tournages vidéo et podcasts. Venez avec votre équipe ou confiez-nous la production, de la prise de vue au montage.",
     primary: { label: "Louer le studio", href: site.bookingUrl },
