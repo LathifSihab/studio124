@@ -92,9 +92,8 @@ Extra booking rules from the Tarifs page (use them on a future Tarifs page, or i
 - Validation (new): Ce champ est obligatoire. · Adresse e-mail invalide.
 
 ### Footer (every page)
-- Lead: Une question ? Écrivez-nous. Then the e-mail address as a giant link.
-- Buttons: Réserver le studio · Écrire sur WhatsApp
-- Columns: Le site · Services (the four expertises, Matériel compris) · Studio (address, access, Accueil uniquement sur rendez-vous, phone; Paiement: Virement bancaire) · Suivre (Instagram, TikTok, YouTube, WhatsApp)
+- No call-out of its own: each page already ends with its booking banner or the contact form.
+- Columns: Le site · Services (the four expertises, Matériel compris) · Studio (address, access, Accueil uniquement sur rendez-vous, phone, e-mail; Paiement: Virement bancaire) · Suivre (Instagram, TikTok, YouTube, WhatsApp)
 - Partners: Avec le soutien de, then the logos (Europass, CEICRP, Schaerbeek 1030, be.brussels, Actiris)
 - Bottom bar: © 2026 Studio 124 · CEICRP ASBL · Mentions légales · Cookies · Confidentialité · Built by DRP Buildlab · Retour en haut
 

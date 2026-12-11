@@ -125,7 +125,7 @@ Label above the field (13px `#bdbdbd`, gap 8px). Input: `height 48px; radius 12p
 - **Inner-page hero (no photo):** title block only, for the booking pages.
 
 ### Footer (`Footer`)
-One footer on every page, Galerie included. Top: "Une question ? Écrivez-nous.", the e-mail address as a giant link on one line (Montserrat 900, `clamp(18px, 6.2vw, 88px)`), buttons "Réserver le studio" and "Écrire sur WhatsApp". Then a 4-column grid between 1px rules (2 columns on phones): Le site (nav), Services (the four expertises + Matériel compris), Studio (address, access, phone, payment pill "Virement bancaire"), Suivre (Instagram, TikTok, YouTube, WhatsApp, each a round icon with its handle). Then the partner logos ("Avec le soutien de", 28px tall, 60% opacity). Bottom bar: logo, "© 2026 Studio 124 · CEICRP ASBL", legal links, "Built by DRP Buildlab" (links to drpbuildlab.com), "Retour en haut".
+One footer on every page, Galerie included. No call-out at the top: every page already ends with its booking banner (`PageCta`) or the contact form, so the footer opens straight on a 4-column grid, with 1px rules below it (2 columns on phones): Le site (nav), Services (the four expertises + Matériel compris), Studio (address, access, phone, e-mail, payment pill "Virement bancaire"), Suivre (Instagram, TikTok, YouTube, WhatsApp, each a round icon with its handle). Then the partner logos ("Avec le soutien de", 28px tall, 60% opacity). Bottom bar: logo, "© 2026 Studio 124 · CEICRP ASBL", legal links, "Built by DRP Buildlab" (links to drpbuildlab.com), "Retour en haut".
 
 ### Icons
 Simple stroke icons, 18px, `stroke-width 1.8–2.2`. Arrow, location pin, Instagram, YouTube, WhatsApp, play. Use `lucide-react` or inline SVG. No emoji.

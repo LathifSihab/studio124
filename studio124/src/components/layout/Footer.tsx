@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUp, Landmark } from "lucide-react";
 import { site } from "@/content/site";
 import { servicesPage } from "@/content/pages";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/primitives";
 import { InstagramIcon, TiktokIcon, WhatsappIcon, YoutubeIcon } from "@/components/ui/icons";
 import logo from "../../../public/images/logo/studio124-gold.png";
@@ -40,32 +39,14 @@ function ColumnTitle({ children }: { children: string }) {
 const linkClass = "text-[15px] text-nav no-underline hover:text-gold-hover";
 
 /**
- * Site footer: a large e-mail call-out, four link columns (site, services, studio, social),
+ * Site footer: four link columns (site, services, studio with phone and e-mail, social),
  * partner logos, then the legal bar with the "Built by" credit.
  */
 export function Footer() {
   return (
     <footer className="border-t border-line bg-bg-deep text-text">
-      <Container className="flex flex-col gap-7 pt-20 pb-16 md:pt-28 md:pb-20">
-        <p className="text-base text-text-muted">Une question ? Écrivez-nous.</p>
-        <a
-          href={`mailto:${site.email}`}
-          className="font-display text-[clamp(18px,6.2vw,88px)] leading-[1.02] font-black tracking-[-0.03em] break-all text-white no-underline hover:text-gold-hover sm:break-normal"
-        >
-          {site.email}
-        </a>
-        <div className="flex flex-wrap gap-3.5 pt-2">
-          <ButtonLink href={site.bookingUrl} size="sm" arrow>
-            Réserver le studio
-          </ButtonLink>
-          <ButtonLink href={site.whatsapp} variant="secondary" size="sm">
-            Écrire sur WhatsApp
-          </ButtonLink>
-        </div>
-      </Container>
-
       <Container>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line py-14 sm:gap-x-10 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 pt-16 pb-14 sm:gap-x-10 md:pt-20 lg:grid-cols-4">
           <nav aria-label="Le site">
             <ColumnTitle>Le site</ColumnTitle>
             <ul className="flex flex-col gap-3">
@@ -112,6 +93,9 @@ export function Footer() {
               </p>
               <a href={site.phone.href} className="text-nav no-underline hover:text-gold-hover">
                 {site.phone.display}
+              </a>
+              <a href={`mailto:${site.email}`} className="break-all text-nav no-underline hover:text-gold-hover">
+                {site.email}
               </a>
             </address>
             <p className="mt-6 mb-3 text-[13px] text-text-subtle">Paiement</p>
