@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Design tokens — see DESIGN_SYSTEM.md. Don't add colours or sizes without a reason. */
+@theme {
+  --color-bg: #252525;
+  --color-bg-deep: #1e1e1e;
+  --color-surface: #2e2e2e;
+  --color-slot: #333333;
+  --color-line: #3c3c3c;
+  --color-line-strong: #4a4a4a;
+  --color-line-button: #555555;
+  --color-gold: #e8ae43;
+  --color-gold-hover: #f3c873;
+  --color-ink: #1c1c1c;
+  --color-text: #cfcfcf;
+  --color-text-muted: #bdbdbd;
+  --color-text-subtle: #a8a8a8;
+  --color-text-faint: #9e9e9e;
+  --color-nav: #e6e6e6;
+  --color-paper-muted: #555555;
+  --color-paper-body: #3d3d3d;
+  --color-paper-slot-1: #dcdcdc;
+  --color-paper-slot-2: #e6e6e6;
+
+  --radius-card: 20px;
+  --radius-collage: 24px;
+  --radius-frame: 28px;
+  --radius-input: 12px;
+
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-hero-zoom: hero-zoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-scroll-cue: scroll-cue 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-zoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  @keyframes scroll-cue {
+    0% { transform: scaleY(0); transform-origin: top; }
+    45% { transform: scaleY(1); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+}
+
+/* Font families come from next/font CSS variables set on <html>. */
+@theme inline {
+  --font-display: var(--font-montserrat), Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), "Open Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-bg);
+  }
+  body {
+    background: var(--color-bg);
+    color: #fff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  a {
+    color: var(--color-gold);
+    transition: color 0.15s;
+  }
+  a:hover {
+    color: var(--color-gold-hover);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  /* Clears the sticky/floating header when jumping to an anchor. */
+  section[id] {
+    scroll-margin-top: 112px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Film-grain texture (SVG noise), laid over full-bleed hero photos. */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Outlined numerals and wordmarks (transparent fill + gold stroke). */
+@utility text-stroke-gold {
+  color: transparent;
+  -webkit-text-stroke: var(--stroke, 1.5px) var(--color-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
