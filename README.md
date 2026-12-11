@@ -44,7 +44,7 @@ Then follow the build steps in `IMPLEMENTATION.md`.
 ## Definition of done
 
 - Both pages match the mockup at 1440 px (spacing, type sizes and colours within a couple of pixels).
-- Both pages work at 375 px with no horizontal scrolling (the marquee strip excepted, which is clipped).
+- Both pages work at 375 px with no horizontal scrolling.
 - Gallery filters work and are keyboard accessible.
 - All booking CTAs open `https://booking.studio124.be/`.
 - Lighthouse: Accessibility ≥ 95, SEO ≥ 95, Performance ≥ 90 on desktop.

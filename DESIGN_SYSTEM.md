@@ -1,6 +1,6 @@
 # Design system
 
-Every value below comes from the mockup, updated for the December 2026 redesign pass (no booking tab, no wordmark, no arches, pill buttons only, quieter marquee). Use these tokens. Don't add new colours or sizes without a reason.
+Every value below comes from the mockup, updated for the December 2026 redesign pass (no booking tab, no wordmark, no arches, pill buttons only, no scrolling keyword strip, full-screen heroes). Use these tokens. Don't add new colours or sizes without a reason.
 
 ## 1. Colour
 
@@ -98,10 +98,7 @@ Square corners (radius 0) are deliberate on the images of the white gallery sect
 Montserrat 700 14px, `.06em`, gold, ends with " →". Example: "RÉSERVER UN CRÉNEAU →". On hover the arrow slides 4px to the right (200ms).
 
 ### Header / Nav (`SiteHeader`)
-Row: logo on the left, nav in the middle, outline pill "RÉSERVER" on the right. This pill is the site-wide booking entry (there is no floating booking tab). `padding: 28px 40px`, items wrap. Logo in the mockup is typographic: "studio" (Montserrat 500 15px) + "124" (Montserrat 900 40px, transparent fill, `-webkit-text-stroke: 1.5px #E8AE43`). **Replace with the real logo file** in production (see Assets). Active link is gold. Under 1024px collapse the nav into a menu button (44×44px, `aria-expanded`) that opens a full-screen dark overlay.
-
-### Marquee strip (`Marquee`)
-Flat, quiet band between two 1px `--line` rules, `padding: 24px 0`, no rotation, no gold background. Content: Montserrat 700 18px (20px from `sm`), `.14em` tracking, uppercase, `--text-subtle`; items separated by a 6px gold dot (`aria-hidden`), `gap: 40px`. The list is duplicated so that `translateX(-50%)` loops cleanly over 28s, linear, infinite. Respect `prefers-reduced-motion: reduce` by stopping the animation.
+Row: logo on the left, nav in the middle, outline pill "RÉSERVER" on the right. This pill is the site-wide booking entry (there is no floating booking tab). `padding: 28px 40px` (20px sides on phones); the row never wraps: under 400px the pill's side padding drops to 16px so logo, pill and menu button fit at 320px. Logo in the mockup is typographic: "studio" (Montserrat 500 15px) + "124" (Montserrat 900 40px, transparent fill, `-webkit-text-stroke: 1.5px #E8AE43`). **Replace with the real logo file** in production (see Assets). Active link is gold. Under 1024px collapse the nav into a menu button (44×44px, `aria-expanded`) that opens a full-screen dark overlay.
 
 ### Facts list (`FactsList`)
 Rows with `border-bottom: 1px solid #3c3c3c` (plus a top border on the list), `padding: 18px 0`, label on the left (16px white), value on the right (`#9e9e9e`, or gold for prices).
@@ -123,18 +120,17 @@ Label above the field (13px `#bdbdbd`, gap 8px). Input: `height 48px; radius 12p
 
 ### Heroes (`HeroBackdrop`, `PageHero`)
 - **Home hero:** full-screen photo (`min-height: 100svh`) behind a dark gradient; eyebrow, H1, then the lead on the left and the two buttons on the right (stacked on mobile); a scroll cue and the street address along the bottom. No inline photo, no portrait chip, no divider.
-- **Inner-page hero (with a photo):** `min-height: 640px`, 78svh from `md`; huge uppercase title bottom-left with the serif intro. No divider and no scroll cue. Used by Services, Tarifs, Contact, Atelier cinéma, Appartement and Galerie.
+- **Inner-page hero (with a photo):** full-screen (`min-height: 100svh`), like the home hero; huge uppercase title bottom-left with the serif intro, then the scroll cue. No divider. Used by Services, Tarifs, Contact, Atelier cinéma, Appartement and Galerie.
 - **Inner-page hero (no photo):** title block only, for the booking pages.
 
 ### Footer (`Footer`)
-One footer on every page, Galerie included. Top: "Une question ? Écrivez-nous.", the e-mail address as a giant link (Montserrat 900, `clamp(24px, 6.2vw, 88px)`), buttons "Réserver le studio" and "Écrire sur WhatsApp". Then a 4-column grid between 1px rules (2 columns on phones): Le site (nav), Services (the four expertises + Matériel compris), Studio (address, access, phone, payment pill "Virement bancaire"), Suivre (Instagram, TikTok, YouTube, WhatsApp, each a round icon with its handle). Then the partner logos ("Avec le soutien de", 28px tall, 60% opacity). Bottom bar: logo, "© 2026 Studio 124 · CEICRP ASBL", legal links, "Built by DRP Buildlab" (links to drpbuildlab.com), "Retour en haut".
+One footer on every page, Galerie included. Top: "Une question ? Écrivez-nous.", the e-mail address as a giant link on one line (Montserrat 900, `clamp(18px, 6.2vw, 88px)`), buttons "Réserver le studio" and "Écrire sur WhatsApp". Then a 4-column grid between 1px rules (2 columns on phones): Le site (nav), Services (the four expertises + Matériel compris), Studio (address, access, phone, payment pill "Virement bancaire"), Suivre (Instagram, TikTok, YouTube, WhatsApp, each a round icon with its handle). Then the partner logos ("Avec le soutien de", 28px tall, 60% opacity). Bottom bar: logo, "© 2026 Studio 124 · CEICRP ASBL", legal links, "Built by DRP Buildlab" (links to drpbuildlab.com), "Retour en haut".
 
 ### Icons
 Simple stroke icons, 18px, `stroke-width 1.8–2.2`. Arrow, location pin, Instagram, YouTube, WhatsApp, play. Use `lucide-react` or inline SVG. No emoji.
 
 ## 6. Motion
 
-- Marquee loop: 28s linear.
 - Link hover: colour to `--gold-hover`, 150ms.
 - Text link hover: the arrow slides 4px right, 200ms.
 - Card hover (service, space, gallery): image scales to 1.03 inside an `overflow: hidden` wrapper, 300ms ease-out.

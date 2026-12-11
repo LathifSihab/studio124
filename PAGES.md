@@ -28,7 +28,7 @@ Use smooth scrolling for anchors (`scroll-behavior: smooth`, off under reduced m
 
 ## Page 1 — Accueil (`/`)
 
-Background `#252525` unless stated. Nine sections, top to bottom.
+Background `#252525` unless stated. Eight sections, top to bottom. There is no scrolling keyword strip under the hero.
 
 ### 1.1 Hero
 - **Layout:** full-screen studio photo (`min-height: 100svh`) behind a dark gradient; the header floats over it. Content sits at the bottom of the container, stacked with `gap: 28–36px`:
@@ -39,10 +39,7 @@ Background `#252525` unless stated. Nine sections, top to bottom.
 - No inline photo in the headline, no portrait chip, no divider.
 - **Mobile (<768px):** the lead and the buttons stack.
 
-### 1.2 Marquee strip
-Flat, quiet band between two hairlines, grey uppercase words with gold dot separators (see `Marquee`). Items: Shooting, Tournage, Podcast, Cyclorama, Loge, Montage, Atelier cinéma. The second copy of the list is `aria-hidden`.
-
-### 1.3 Le plateau (collage + facts)
+### 1.2 Le plateau (collage + facts)
 - Container, `padding: 120px 40px 100px`, flex row, `gap: 56px`, centred vertically, wraps.
 - **Left** (`flex: 1 1 560px`): 2-column grid, `gap: 16px`.
   - Tall tile spanning 2 rows (`min-height: 460px`, radius 24px): photo of the set and lights.
@@ -54,12 +51,12 @@ Flat, quiet band between two hairlines, grey uppercase words with gold dot separ
   - Loge maquillage → Inclus
   - Assistance technique → **35 € / heure** (gold)
 
-### 1.4 Nos expertises (`#services`)
+### 1.3 Nos expertises (`#services`)
 - Full-width background `#1e1e1e`, `padding: 110px 0`.
 - Header row: H2 "Nos expertises" (standard H2, sentence case) left, intro paragraph (max 420px) right, bottom-aligned, wraps.
 - 4 `ServiceCard`s in a wrapping row, `gap: 20px`, `flex: 1 1 280px` (4 across at 1440, 2 at ~768, 1 on phones): Photographie 01, Vidéographie 02, Podcast 03, Communication 04. Each card links to `#contact` for the demo.
 
-### 1.5 Trois espaces (`#espaces`)
+### 1.4 Trois espaces (`#espaces`)
 - Container, `padding: 120px 40px`, `gap: 56px`.
 - Centred header: gold eyebrow "Trois espaces, une adresse", H2 "Rue Verte *124*" (56px; "124" in serif italic gold).
 - 3 space cards (`flex: 1 1 320px`, `gap: 28px`), each with a 4:5 photo, 28px radius, zoom on hover:
@@ -67,7 +64,7 @@ Flat, quiet band between two hairlines, grey uppercase words with gold dot separ
   2. **Atelier Cinéma**: CTA "S'INSCRIRE À L'ATELIER →"
   3. **L'Appartement**, with "35 € / nuit" right of the title: CTA "VOIR L'APPARTEMENT →"
 
-### 1.6 Gallery teaser
+### 1.5 Gallery teaser
 - Full-width **white** background, `padding: 110px 0`, dark text.
 - Header row: H2 "Nés sur *notre plateau.*" (Instrument Serif 84px; "notre plateau." italic) and dark pill button "VOIR LA GALERIE" (`/galerie`), bottom-aligned.
 - 12-column grid, `gap: 16px`, `align-items: end`:
@@ -76,12 +73,12 @@ Flat, quiet band between two hairlines, grey uppercase words with gold dot separ
   - cols 10–12: image 3:4 (Produit) + caption "03 — Produit"
 - **Mobile:** stack into one column; keep captions.
 
-### 1.7 Réserver (`#reserver`)
+### 1.6 Réserver (`#reserver`)
 - Container, `padding: 120px 40px 80px`, `gap: 48px`.
 - Header row: H2 "Réserver, *en trois étapes.*" (56px) and primary button "VOIR LES CRÉNEAUX" (booking).
 - 3 `StepCard`s (`flex: 1 1 300px`, `gap: 20px`): 01, 02, 03 (copy in CONTENT).
 
-### 1.8 Contact (`#contact`)
+### 1.7 Contact (`#contact`)
 - Container, `padding: 110px 40px`, flex row, `gap: 56px`, wraps.
 - **Left** (`flex: 1 1 440px`): H2 "Un projet ? *Parlons-en.*" (52px), map (16:10, radius 20px), then two info blocks side by side: **Adresse** (Rue Verte 124, 1030 Schaerbeek) and **Contact** (phone + email links in gold).
 - **Right** (`flex: 1 1 480px`): form card (`#2e2e2e`, radius 24px, `padding: 40px`, `gap: 22px`):
@@ -95,7 +92,7 @@ Flat, quiet band between two hairlines, grey uppercase words with gold dot separ
 - **Map:** for the demo use a static map image or an embedded OpenStreetMap iframe for Rue Verte 124, 1030 Schaerbeek (lazy loaded, with `title`). Link it to Google Maps directions.
 - **Form behaviour:** see `IMPLEMENTATION.md § Contact form`.
 
-### 1.9 Footer
+### 1.8 Footer
 The shared `Footer` (see `DESIGN_SYSTEM.md` › Footer): giant e-mail link with booking and WhatsApp buttons, four columns (Le site, Services, Studio, Suivre), partner logos, then a bottom bar with © line, legal links, "Built by DRP Buildlab" and "Retour en haut".
 
 ---

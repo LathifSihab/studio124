@@ -33,9 +33,6 @@ Copy is final for the demo unless marked **[À CONFIRMER]**. The facts come from
 - Lead: Un plateau équipé pour vos shootings, tournages vidéo et podcasts. Venez avec votre équipe ou confiez-nous la production, de la prise de vue au montage.
 - Buttons: LOUER LE STUDIO · NOS PRESTATIONS
 
-### Marquee
-Shooting · Tournage · Podcast · Cyclorama · Loge · Montage · Atelier cinéma · (gold dots between words)
-
 ### Le plateau
 - Eyebrow: Le plateau
 - Tile: À deux pas de la gare du Nord

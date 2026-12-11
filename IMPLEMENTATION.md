@@ -29,7 +29,7 @@ src/
   components/
     layout/  SiteHeader.tsx  MobileMenu.tsx  Footer.tsx  Logo.tsx
     ui/      Button.tsx  TextLink.tsx  Chip.tsx  Accent.tsx  Eyebrow.tsx  Container.tsx  Section.tsx
-    home/    Hero.tsx  Marquee.tsx  SetCollage.tsx  FactsList.tsx  Services.tsx  ServiceCard.tsx
+    home/    Hero.tsx  SetCollage.tsx  FactsList.tsx  Services.tsx  ServiceCard.tsx
              Spaces.tsx  SpaceCard.tsx  GalleryTeaser.tsx  BookingSteps.tsx  StepCard.tsx
              Contact.tsx  ContactForm.tsx  MapEmbed.tsx
     gallery/ GalleryHero.tsx  FilterBar.tsx  EditorialLayout.tsx  FilteredGrid.tsx
@@ -90,12 +90,8 @@ a:hover { color: var(--color-gold-hover); }
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 section[id] { scroll-margin-top: 24px; }
 
-@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-.animate-marquee { animation: marquee 28s linear infinite; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee { animation: none; }
   * { transition: none !important; }
 }
 ```
@@ -186,7 +182,7 @@ Services and spaces are simple arrays of `{ index, title, description, image, hr
 2. **Tokens and fonts:** `globals.css` and `layout.tsx` as above. Make a temporary `/styleguide` page that shows the colours, the type scale and every button and chip. Check it against `DESIGN_SYSTEM.md`, then delete it.
 3. **UI primitives:** `Container`, `Section` (padding presets), `Button` (variants `primary | secondary | outline-white | outline-gold | dark-square`, all pills, sizes `md | sm`, `href` makes it a `<Link>`/`<a>`), `TextLink`, `Chip`, `Accent`, `Eyebrow`.
 4. **Layout:** `SiteHeader` (desktop row + `MobileMenu` under 1024px with focus trap and `Esc` to close), `Footer` (one shared footer for every page).
-5. **Home sections, in page order** (`PAGES.md` §1.1–1.9). Build each at 1440 first, then check 1024, 768 and 375.
+5. **Home sections, in page order** (`PAGES.md` §1.1–1.8). Build each at 1440 first, then check 1024, 768 and 375.
 6. **Gallery page:** `GalleryHero`, `FilterBar`, `EditorialLayout` (for "Tout"), `FilteredGrid` (any other filter), `VideoBlock`, `FinalCta`, `Footer`.
 7. **Filtering:** a client component holds `active` state, synced with `?cat=` through `useSearchParams` and `router.replace(..., { scroll: false })`. Wrap it in `<Suspense>`, which Next.js requires for `useSearchParams` on a static page.
 8. **Contact form** (§8).
@@ -243,14 +239,13 @@ export const contactSchema = z.object({
 ## 10. Accessibility checklist
 
 - One `<h1>` per page. Headings in order (h1 → h2 → h3).
-- The duplicate marquee items and the gold dot separators are `aria-hidden`.
 - Every interactive element is a real `<a>` or `<button>`, at least 44×44px, with a visible gold focus ring.
 - Icon-only links (socials, play) have an `aria-label`.
 - Filter chips: `<button aria-pressed>` inside `role="group"` with a label.
 - Mobile menu: `aria-expanded`, `aria-controls`, focus trapped while open, `Esc` closes it and focus returns to the button.
 - Map iframe has a `title`; next to it, the address is plain text with a link to directions.
 - Contrast passes AA (checked in `DESIGN_SYSTEM.md`). Text over photos always sits on a dark overlay.
-- Reduced motion turns off the marquee, smooth scrolling and hover zooms.
+- Reduced motion turns off the hero animations, smooth scrolling and hover zooms.
 
 ## 11. QA checklist
 
