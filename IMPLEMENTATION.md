@@ -19,7 +19,7 @@ Static rendering for both pages. The only dynamic part is `POST /api/contact`.
 ```
 src/
   app/
-    layout.tsx            # fonts, <html lang="fr">, SiteHeader, BookingTab, skip link
+    layout.tsx            # fonts, <html lang="fr">, SiteHeader, skip link
     globals.css           # Tailwind import + @theme tokens + base styles
     page.tsx              # Accueil
     galerie/page.tsx      # Galerie
@@ -27,11 +27,11 @@ src/
     sitemap.ts
     robots.ts
   components/
-    layout/  SiteHeader.tsx  MobileMenu.tsx  BookingTab.tsx  Footer.tsx  FooterShort.tsx
+    layout/  SiteHeader.tsx  MobileMenu.tsx  Footer.tsx  Logo.tsx
     ui/      Button.tsx  TextLink.tsx  Chip.tsx  Accent.tsx  Eyebrow.tsx  Container.tsx  Section.tsx
     home/    Hero.tsx  Marquee.tsx  SetCollage.tsx  FactsList.tsx  Services.tsx  ServiceCard.tsx
              Spaces.tsx  SpaceCard.tsx  GalleryTeaser.tsx  BookingSteps.tsx  StepCard.tsx
-             Wordmark.tsx  Contact.tsx  ContactForm.tsx  MapEmbed.tsx
+             Contact.tsx  ContactForm.tsx  MapEmbed.tsx
     gallery/ GalleryHero.tsx  FilterBar.tsx  EditorialLayout.tsx  FilteredGrid.tsx
              GalleryFigure.tsx  VideoBlock.tsx  FinalCta.tsx
   content/
@@ -115,7 +115,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="sr-only focus:not-sr-only">Aller au contenu</a>
         <SiteHeader />
-        <BookingTab />
         <main id="main">{children}</main>
       </body>
     </html>
@@ -185,10 +184,10 @@ Services and spaces are simple arrays of `{ index, title, description, image, hr
 
 1. **Scaffold** (README quick start). Add `lucide-react` and `zod`.
 2. **Tokens and fonts:** `globals.css` and `layout.tsx` as above. Make a temporary `/styleguide` page that shows the colours, the type scale and every button and chip. Check it against `DESIGN_SYSTEM.md`, then delete it.
-3. **UI primitives:** `Container`, `Section` (padding presets), `Button` (variants `primary | secondary | outline-gold | dark-square`, sizes `md | sm`, `href` makes it a `<Link>`/`<a>`), `TextLink`, `Chip`, `Accent`, `Eyebrow`.
-4. **Layout:** `SiteHeader` (desktop row + `MobileMenu` under 1024px with focus trap and `Esc` to close), `BookingTab` (`fixed`, hidden under `md`), `Footer`, `FooterShort`.
-5. **Home sections, in page order** (`PAGES.md` §1.1–1.10). Build each at 1440 first, then check 1024, 768 and 375.
-6. **Gallery page:** `GalleryHero`, `FilterBar`, `EditorialLayout` (for "Tout"), `FilteredGrid` (any other filter), `VideoBlock`, `FinalCta`, `FooterShort`.
+3. **UI primitives:** `Container`, `Section` (padding presets), `Button` (variants `primary | secondary | outline-white | outline-gold | dark-square`, all pills, sizes `md | sm`, `href` makes it a `<Link>`/`<a>`), `TextLink`, `Chip`, `Accent`, `Eyebrow`.
+4. **Layout:** `SiteHeader` (desktop row + `MobileMenu` under 1024px with focus trap and `Esc` to close), `Footer` (one shared footer for every page).
+5. **Home sections, in page order** (`PAGES.md` §1.1–1.9). Build each at 1440 first, then check 1024, 768 and 375.
+6. **Gallery page:** `GalleryHero`, `FilterBar`, `EditorialLayout` (for "Tout"), `FilteredGrid` (any other filter), `VideoBlock`, `FinalCta`, `Footer`.
 7. **Filtering:** a client component holds `active` state, synced with `?cat=` through `useSearchParams` and `router.replace(..., { scroll: false })`. Wrap it in `<Suspense>`, which Next.js requires for `useSearchParams` on a static page.
 8. **Contact form** (§8).
 9. **SEO and metadata** (§9).
@@ -200,17 +199,17 @@ The mockup uses placeholder boxes. Fill them with the studio's own photos. **Ask
 
 | Slot | Suggested photo (on the current site) |
 | --- | --- |
-| Hero arch, "Le plateau" tall tile, Galerie final CTA background | The white cyclorama with truss lights and the "Studio 124" wall sign (home page) |
-| Hero pill, hero circle, service and gallery images | The colour-backdrop portraits in the gallery: magenta, cyan light, green balaclava on cream, red light on blue, orange backdrop, sage backdrop, black-and-white portrait and back shot, blue motion-blur dance |
+| Galerie hero, "Le plateau" tall tile, Galerie final CTA background | The white cyclorama with truss lights and the "Studio 124" wall sign (home page) |
+| Home hero backdrop, service and gallery images | The colour-backdrop portraits in the gallery: magenta, cyan light, green balaclava on cream, red light on blue, orange backdrop, sage backdrop, black-and-white portrait and back shot, blue motion-blur dance |
 | Logo | The "studio 124" mark with the gold-outlined 124 and the gold square. Ask for an SVG |
 | Partner logos | Europass, CEICRP, Schaerbeek 1030, be.brussels, Actiris (footer) |
 
 Still missing, so ask the client: the dressing room (loge), the Atelier cinéma, the apartment, a podcast set-up, a product (packshot) shot, and a video poster frame.
 
 Image rules:
-- Export at 2× the largest display size (for example the hero arch at 840×1120), as JPEG quality 80. `next/image` serves AVIF and WebP.
-- Always set `sizes`. Examples: hero arch `(min-width: 1024px) 420px, 100vw`; service card `(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw`.
-- `priority` only on the hero arch and the hero pill.
+- Export at 2× the largest display size (full-bleed hero photos at 2560px wide), as JPEG quality 80. `next/image` serves AVIF and WebP.
+- Always set `sizes`. Examples: hero backdrop `100vw`; service card `(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw`.
+- `priority` (or `preload`) only on the hero backdrop photo.
 - Every image needs a French `alt` that describes it ("Cyclorama blanc du Studio 124 avec projecteurs"). Decorative images get `alt=""`.
 
 ## 8. Contact form
@@ -244,13 +243,13 @@ export const contactSchema = z.object({
 ## 10. Accessibility checklist
 
 - One `<h1>` per page. Headings in order (h1 → h2 → h3).
-- The giant wordmark and the duplicate marquee items are `aria-hidden`.
+- The duplicate marquee items and the gold dot separators are `aria-hidden`.
 - Every interactive element is a real `<a>` or `<button>`, at least 44×44px, with a visible gold focus ring.
 - Icon-only links (socials, play) have an `aria-label`.
 - Filter chips: `<button aria-pressed>` inside `role="group"` with a label.
 - Mobile menu: `aria-expanded`, `aria-controls`, focus trapped while open, `Esc` closes it and focus returns to the button.
 - Map iframe has a `title`; next to it, the address is plain text with a link to directions.
-- Contrast passes AA (checked in `DESIGN_SYSTEM.md`). Text over photos always sits on the white caption box or a dark overlay.
+- Contrast passes AA (checked in `DESIGN_SYSTEM.md`). Text over photos always sits on a dark overlay.
 - Reduced motion turns off the marquee, smooth scrolling and hover zooms.
 
 ## 11. QA checklist

@@ -24,7 +24,6 @@ Copy is final for the demo unless marked **[À CONFIRMER]**. The facts come from
 ## Header and nav
 - Nav: ACCUEIL · SERVICES · ATELIER CINÉMA · APPARTEMENT · GALERIE · TARIFS · CONTACT
 - Header CTA: RÉSERVER
-- Vertical tab: RÉSERVER LE STUDIO
 
 ## Accueil
 
@@ -33,10 +32,9 @@ Copy is final for the demo unless marked **[À CONFIRMER]**. The facts come from
 - H1: Louez un / Studio / Photo / *à Bruxelles.*
 - Lead: Un plateau équipé pour vos shootings, tournages vidéo et podcasts. Venez avec votre équipe ou confiez-nous la production, de la prise de vue au montage.
 - Buttons: LOUER LE STUDIO · NOS PRESTATIONS
-- Side caption: *Cyclorama, éclairages, fonds et loge.*
 
 ### Marquee
-Shooting ◆ Tournage ◆ Podcast ◆ Cyclorama ◆ Loge ◆ Montage ◆ Atelier cinéma ◆
+Shooting · Tournage · Podcast · Cyclorama · Loge · Montage · Atelier cinéma · (gold dots between words)
 
 ### Le plateau
 - Eyebrow: Le plateau
@@ -50,7 +48,7 @@ Shooting ◆ Tournage ◆ Podcast ◆ Cyclorama ◆ Loge ◆ Montage ◆ Atelier
   - Assistance technique: 35 € / heure
 
 ### Nos expertises
-- H2: NOS EXPERTISES
+- H2: Nos expertises
 - Intro: De la photographie à la production vidéo, nous donnons vie à vos projets avec créativité et exigence.
 - 01 Photographie: Portraits, mode, produits et shootings professionnels, avec un accompagnement sur mesure.
 - 02 Vidéographie: Tournages, interviews et vidéos professionnelles, de la prise de vue au montage.
@@ -60,12 +58,12 @@ Shooting ◆ Tournage ◆ Podcast ◆ Cyclorama ◆ Loge ◆ Montage ◆ Atelier
 ### Trois espaces
 - Eyebrow: Trois espaces, une adresse
 - H2: Rue Verte *124*
-- Le Studio: Cyclorama, éclairages, fonds et loge. Accueil uniquement sur rendez-vous. CTA: RÉSERVER UN CRÉNEAU →
+- Le Studio: Un plateau de 100 m² avec 11 m de recul. Accueil uniquement sur rendez-vous. CTA: RÉSERVER UN CRÉNEAU →
 - Atelier Cinéma: De l'écriture du scénario à la projection sur grand écran : vivez toutes les étapes d'un court-métrage. CTA: S'INSCRIRE À L'ATELIER →
 - L'Appartement (35 € / nuit): Appartement indépendant dans le même bâtiment, réservé aux artistes et clients du studio. CTA: VOIR L'APPARTEMENT →
 
 ### Gallery teaser
-- H2: Lumière. *Mouvement.* Forme.
+- H2: Nés sur *notre plateau.*
 - Button: VOIR LA GALERIE
 - Captions: 02 — Mode · Cyclorama · 03 — Produit
 
@@ -96,18 +94,20 @@ Extra booking rules from the Tarifs page (use them on a future Tarifs page, or i
 - Error message (new): L'envoi a échoué. Réessayez ou appelez-nous au 0472 04 05 01.
 - Validation (new): Ce champ est obligatoire. · Adresse e-mail invalide.
 
-### Footer
-© 2026 Studio 124 · CEICRP ASBL · Mentions légales · Cookies · Confidentialité · EUROPASS · CEICRP · SCHAERBEEK 1030 · BE BRUSSELS · ACTIRIS
+### Footer (every page)
+- Lead: Une question ? Écrivez-nous. Then the e-mail address as a giant link.
+- Buttons: Réserver le studio · Écrire sur WhatsApp
+- Columns: Le site · Services (the four expertises, Matériel compris) · Studio (address, access, Accueil uniquement sur rendez-vous, phone; Paiement: Virement bancaire) · Suivre (Instagram, TikTok, YouTube, WhatsApp)
+- Partners: Avec le soutien de, then the logos (Europass, CEICRP, Schaerbeek 1030, be.brussels, Actiris)
+- Bottom bar: © 2026 Studio 124 · CEICRP ASBL · Mentions légales · Cookies · Confidentialité · Built by DRP Buildlab · Retour en haut
 
 ## Galerie
 - H1: GALERIE
 - Intro: *Une sélection de projets nés sur notre plateau.*
-- Hero caption: Portraits, mode, produits, tournages et podcasts : tout ce que vous voyez ici a été réalisé au Studio 124, Rue Verte, Schaerbeek.
 - Filters: Tout · Portrait · Mode · Produit · Vidéo · Podcast
 - Empty filter (new): Aucun projet dans cette catégorie pour l'instant.
 - H2: Lumière. *Mouvement.* Forme.
-- Paragraph 1: Un cyclorama blanc, des éclairages et des fonds : de quoi composer une image nette et maîtrisée, du portrait au packshot.
-- Paragraph 2: Venez avec votre équipe ou confiez-nous la production. Nous accompagnons chaque projet, de la prise de vue au montage.
+- Paragraph: Un cyclorama blanc, des éclairages et des fonds : de quoi composer une image nette et maîtrisée, du portrait au packshot.
 - Captions: 01 — Portrait · 02 — Mode · Cyclorama blanc · 03 — Produit · 04 — Collaboration · Mode · 05 — Portrait · Fond coloré · 06 — Vidéo · Podcast 124
 - Pull quote: Chaque séance commence par la lumière. Le reste suit : le cadre, le geste, l'histoire.
 - Series button: VOIR LA SÉRIE
